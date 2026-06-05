@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hola Bombón</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Dancing Script', cursive, sans-serif;
+      background: #f8e8f3;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.45s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    #center-text {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: #5a3e85;
+      text-shadow: 0 0 20px rgba(255,255,255,0.4);
+      user-select: none;
+      transform: translateZ(0);
+    }
+    .kiss {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      height: auto;
+      padding: 6px 8px;
+      font-size: 1.6rem;
+      color: #e81b5a;
+      background: transparent;
+      border-radius: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.15);
+      opacity: 0.95;
+      animation: kiss-float 1.2s ease-out forwards;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.15));
+      text-shadow: 0 1px 4px rgba(255,255,255,0.4);
+    }
+    @keyframes kiss-float {
+      0% {
+        transform: translate(-50%, -50%) scale(0.15);
+        opacity: 0.95;
+      }
+      40% {
+        transform: translate(-50%, -60%) scale(1.05);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -170%) scale(0.9);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="center-text">hola bombón</div>
+  <script>
+    const colors = ['#ffd1dc', '#f9e7f7', '#d1f2eb', '#f7f1d3', '#d8b4e2', '#cde7f0', '#ffe6d5', '#e0f7da'];
+    let index = 0;
+
+    function setBackgroundColor() {
+      document.body.style.backgroundColor = colors[index % colors.length];
+      index += 1;
+    }
+
+    function playLoveMessage() {
+      const utterance = new SpeechSynthesisUtterance('I love u');
+      
+      // Configurar voz tierna y muy aguda
+      utterance.rate = 0.85;
+      utterance.pitch = 4.0;
+      utterance.volume = 0.9;
+      
+      // Buscar una voz tierna/femenina disponible
+      const voices = window.speechSynthesis.getVoices();
+      const tenderVoice = voices.find(v => 
+        v.name.includes('female') || 
+        v.name.includes('woman') || 
+        v.name.includes('female') ||
+        v.lang.startsWith('en')
+      ) || voices[0];
+      
+      utterance.voice = tenderVoice;
+      utterance.lang = 'en-US';
+      
+      // Reproducir
+      window.speechSynthesis.cancel(); // Cancelar cualquier mensaje anterior
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function createKiss(x, y) {
+      const kiss = document.createElement('div');
+      kiss.className = 'kiss';
+      kiss.textContent = '💋';
+      kiss.style.left = x + 'px';
+      kiss.style.top = y + 'px';
+      document.body.appendChild(kiss);
+      kiss.addEventListener('animationend', () => kiss.remove());
+    }
+
+    document.body.addEventListener('click', (event) => {
+      setBackgroundColor();
+      createKiss(event.clientX, event.clientY);
+      playLoveMessage();
+    });
+
+    // Fondo inicial
+    setBackgroundColor();
+  </script>
+</body>
+</html>
